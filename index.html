@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Tailwind</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-300 text-gray-800">
+    <header>
+        <h1 class="text-xl font-bold">Dashboard</h1>
+        <p>Bienvenido de nuevo, admin.</p>
+    </header>
+    <div class="flex">
+        <div class="flex-auto bg-white m-2 p-2 rounded-md">
+            <div class="flex justify-between">
+                <h3 class="text-xl">Usuarios totales</h3>
+                <span class="bg-green-200 rounded-lg text-green-600">+12%</span>
+            </div>
+            <h2 class="text-2xl font-bold">8,249</h2>
+            <p>Aumentó 1,093 esta semana.</p>
+        </div>
+        <div class="flex-auto bg-white m-2 p-2 rounded-md">
+            <div class="flex justify-between">
+                <h3 class="text-xl">Ingresos</h3>
+                <span class="bg-green-200 rounded-lg text-green-600">+8%</span>
+            </div>
+            <h2 class="text-2xl font-bold">$24,780</h2>
+            <p>$2,567 más que el mes pasado.</p>
+        </div>
+        <div class="flex-auto bg-white m-2 p-2 rounded-md">
+            <div class="flex justify-between">
+                <h3 class="text-xl">Sesiones activas</h3>
+                <span class="bg-red-200 rounded-lg text-red-600">-3%</span>
+            </div>
+            <h2 class="text-2xl font-bold">1,342</h2>
+            <p>42 menos que ayer.</p>            
+        </div>
+        <div class="flex-auto bg-white m-2 p-2 rounded-md">
+            <div class="flex justify-between">
+                <h3 class="text-xl">Tasa de Conversión</h3>
+                <span class="bg-green-200 rounded-lg text-green-600">+5%</span>
+            </div>
+            <h2 class="text-2xl font-bold">24.8%</h2>
+            <p>1.2% más que el promedio.</p>            
+        </div>
+    </div>
+    <div class="flex justify-around">
+        <div class="flex-auto bg-white max-h-64 max-w-xs m-2 p-2 rounded-md">
+            <h3 class="text-xl font-bold ">Crecimiento de usuarios</h3>
+            <!-- Gráfica de línea -->
+            <canvas id="lineChart"></canvas>
+        </div>
+        <div class="flex-auto bg-white max-h-64 max-w-xs m-2 p-2 rounded-md">
+            <h3 class="text-xl font-bold ">Ingresos mensuales</h3>
+            <!-- Gráfica de barras -->
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+    <script>
+    // Datos para la gráfica de línea
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    const lineChart = new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        datasets: [{
+          label: 'Usuarios 2024',
+          data: [5000, 5500, 6000, 6200, 6800, 7200, 7500, 8000, 8249, 8500, 8800, 9100],
+          borderColor: 'rgb(59, 130, 246)',
+          backgroundColor: 'rgba(59, 130, 246, 0.1)',
+          tension: 0.3,
+          fill: true
+        }, {
+          label: 'Usuarios 2023',
+          data: [4000, 4200, 4500, 4800, 5100, 5400, 5600, 5900, 6200, 6500, 6800, 7000],
+          borderColor: 'rgb(107, 114, 128)',
+          backgroundColor: 'rgba(107, 114, 128, 0.1)',
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+    // Datos para la gráfica de barras
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    const barChart = new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        datasets: [{
+          label: 'Ingresos 2024 ($)',
+          data: [15000, 16500, 18000, 19500, 21000, 22500, 23000, 24000, 24780, 26000, 27500, 29000],
+          backgroundColor: 'rgba(59, 130, 246, 0.8)'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
